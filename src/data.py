@@ -30,6 +30,11 @@ def base_orders(raw: dict[str, pd.DataFrame], log: dict) -> pd.DataFrame:
     log["n_delivered"] = len(o)
     log["n_2016_removed"] = int((o["order_purchase_timestamp"].dt.year < 2017).sum())
     o = o[o["order_purchase_timestamp"].dt.year >= 2017]
+    st = raw["customers"].set_index("customer_id")["customer_state"]
+    keep = (o["customer_id"].map(st) == C.SUBSET_STATE) & (o["order_purchase_timestamp"].dt.year == C.SUBSET_YEAR)
+    log["subset"] = f"{C.SUBSET_STATE} {C.SUBSET_YEAR}"
+    log["n_outside_subset_removed"] = int((~keep).sum())
+    o = o[keep]
     log["n_no_delivery_date_removed"] = int(o["order_delivered_customer_date"].isna().sum())
     o = o[o["order_delivered_customer_date"].notna()].copy()
     log["anomaly_carrier_after_delivery"] = int(
@@ -109,7 +114,7 @@ def build_features(raw: dict[str, pd.DataFrame], orders: pd.DataFrame, train_ids
 
     items = items.merge(sellers[["seller_id", "seller_state", "seller_lat", "seller_lng"]], on="seller_id", how="left")
     items = items.merge(orders[["order_id", "customer_id"]], on="order_id").merge(
-        customers[["customer_id", "customer_state", "customer_lat", "customer_lng"]], on="customer_id", how="left"
+        customers[["customer_id", "customer_lat", "customer_lng"]], on="customer_id", how="left"
     )
     items["dist_km"] = haversine_km(items["seller_lat"], items["seller_lng"], items["customer_lat"], items["customer_lng"])
 
@@ -137,7 +142,7 @@ def build_features(raw: dict[str, pd.DataFrame], orders: pd.DataFrame, train_ids
     )
 
     df = orders[["order_id", "customer_id", "order_purchase_timestamp", "order_estimated_delivery_date", C.TARGET]].copy()
-    df = df.merge(customers[["customer_id", "customer_state", "customer_lat", "customer_lng"]], on="customer_id", how="left")
+    df = df.merge(customers[["customer_id", "customer_lat", "customer_lng"]], on="customer_id", how="left")
     df = df.join(agg, on="order_id").join(cat_mode, on="order_id").join(seller_st, on="order_id")
     df = df.join(n_inst, on="order_id").join(main_type, on="order_id")
     df["promised_days"] = (

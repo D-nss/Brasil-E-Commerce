@@ -1,34 +1,21 @@
-Acurácia do classificador majoritário (nunca atrasa) = 0.9321
+Acurácia do classificador majoritário (nunca atrasa) = 0.8627
 
 ========================================================================
-RELATÓRIO DE AUDITORIA — GATE DE SANIDADE: Olist Brazilian E-Commerce (d=15, categoricos ordinais)
+RELATÓRIO DE AUDITORIA — GATE DE SANIDADE: Olist Brazilian E-Commerce - RJ 2018 (d=22, categoricos ordinais)
 ========================================================================
-• Dimensões observadas : N = 96,203 amostras, d = 23 atributos
-• Desempenho Baseline  : Acurácia = 0.932 | F1 = 0.899 | ROC-AUC = 0.698
+• Dimensões observadas : N = 6,342 amostras, d = 22 atributos
+• Desempenho Baseline  : Acurácia = 0.860 | F1 = 0.808 | ROC-AUC = 0.798
 ------------------------------------------------------------------------
-REPROVADO NO GATE DE SANIDADE! (ESTA BASE NÃO PASSA NO TESTE)
-
-Motivos formais da reprovação:
-  1. [FALHA] Problema estatisticamente trivial: Baseline linear atingiu Acurácia = 0.932 (limite máximo permitido: 0.92).
+APROVADO NO GATE DE SANIDADE!
+O conjunto de dados é perfeitamente elegível para o Projeto Final.
+Ele apresenta dimensões adequadas e desafio estatístico suficiente.
 ========================================================================
 
 ========================================================================
-RELATÓRIO DE AUDITORIA — GATE DE SANIDADE: Olist Brazilian E-Commerce (log1p + one-hot)
+RELATÓRIO DE AUDITORIA — GATE DE SANIDADE: Olist Brazilian E-Commerce - RJ 2018 (log1p + one-hot)
 ========================================================================
-• Dimensões observadas : N = 96,203 amostras, d = 154 atributos
-• Desempenho Baseline  : Acurácia = 0.932 | F1 = 0.901 | ROC-AUC = 0.764
-------------------------------------------------------------------------
-REPROVADO NO GATE DE SANIDADE! (ESTA BASE NÃO PASSA NO TESTE)
-
-Motivos formais da reprovação:
-  1. [FALHA] Problema estatisticamente trivial: Baseline linear atingiu Acurácia = 0.932 (limite máximo permitido: 0.92).
-========================================================================
-
-========================================================================
-RELATÓRIO DE AUDITORIA — GATE DE SANIDADE: Olist Brazilian E-Commerce (amostra balanceada 50-50, log1p + one-hot)
-========================================================================
-• Dimensões observadas : N = 13,062 amostras, d = 154 atributos
-• Desempenho Baseline  : Acurácia = 0.696 | F1 = 0.696 | ROC-AUC = 0.762
+• Dimensões observadas : N = 6,342 amostras, d = 89 atributos
+• Desempenho Baseline  : Acurácia = 0.874 | F1 = 0.854 | ROC-AUC = 0.834
 ------------------------------------------------------------------------
 APROVADO NO GATE DE SANIDADE!
 O conjunto de dados é perfeitamente elegível para o Projeto Final.

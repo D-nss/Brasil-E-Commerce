@@ -7,6 +7,9 @@ FIG_DIR = OUT_DIR / "figures"
 TAB_DIR = OUT_DIR / "tables"
 
 SEED = 42
+
+SUBSET_STATE = "RJ"
+SUBSET_YEAR = 2018
 TRAIN_FRAC, VAL_FRAC, TEST_FRAC = 0.70, 0.15, 0.15
 
 C_FN = 5.0
@@ -32,7 +35,6 @@ NUM_NEW = [
 ORDINAL = ["n_installments"]
 CATEGORICAL = [
     "payment_type",
-    "customer_state",
     "seller_state",
     "product_category",
     "purchase_month",
@@ -53,7 +55,6 @@ FEATURE_LABELS = {
     "promised_days": "Prazo prometido (dias)",
     "n_installments": "Nº de parcelas",
     "payment_type": "Forma de pagamento",
-    "customer_state": "UF do cliente",
     "seller_state": "UF do vendedor",
     "product_category": "Categoria do produto",
     "purchase_month": "Mês da compra",

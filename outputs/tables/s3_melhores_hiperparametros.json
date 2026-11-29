@@ -1,26 +1,26 @@
 {
   "Logística Ridge (L2)": {
-    "C_reg": 0.1
+    "C_reg": 10
   },
   "Logística Lasso (L1)": {
-    "C_reg": 0.1
+    "C_reg": 10
   },
   "CART": {
-    "max_depth": 14,
+    "max_depth": 8,
     "min_samples_leaf": 100,
     "criterion": "entropy"
   },
   "SVM linear": {
-    "C_reg": 0.001
+    "C_reg": 1
   },
   "Random Forest": {
-    "max_features": 0.5,
-    "min_samples_leaf": 5
+    "max_features": "sqrt",
+    "min_samples_leaf": 1
   },
   "LightGBM": {
     "learning_rate": 0.03,
     "num_leaves": 63,
-    "min_child_samples": 100,
-    "n_estimators": 388
+    "min_child_samples": 20,
+    "n_estimators": 242
   }
 }

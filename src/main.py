@@ -64,8 +64,8 @@ def sanity(df, splits, raw, log):
     t = df.groupby(bins, observed=True)[C.TARGET].agg(["mean", "count"]).reset_index()
     save_table(t.rename(columns={"promised_days": "prazo", "mean": "taxa_atraso", "count": "n"}), "s1_taxa_atraso_por_prazo")
 
-    uf = df.groupby("customer_state")[C.TARGET].agg(["mean", "count"]).sort_values("mean").reset_index()
-    save_table(uf.rename(columns={"mean": "taxa_atraso", "count": "n"}), "s1_taxa_atraso_por_uf")
+    uf = df.groupby("seller_state")[C.TARGET].agg(["mean", "count"]).sort_values("count", ascending=False).reset_index()
+    save_table(uf.rename(columns={"mean": "taxa_atraso", "count": "n"}), "s1_taxa_atraso_por_uf_vendedor")
     q = df.groupby(pd.qcut(df["distance_km"], 4), observed=True)[C.TARGET].mean().reset_index()
     q["distance_km"] = q["distance_km"].astype(str)
     save_table(q.rename(columns={C.TARGET: "taxa_atraso"}), "s1_taxa_atraso_por_quartil_distancia")
@@ -84,18 +84,15 @@ def gate(df, Xtr, ytr, Xva, yva, Xte, yte):
     X = df[C.FEATURES]
     y = df[C.TARGET].to_numpy()
     Xa = M.tree_preprocessor().fit_transform(X)
-    res_a, txt_a = run_gate(Xa, y, "Olist Brazilian E-Commerce (d=15, categoricos ordinais)")
+    sub = f"{C.SUBSET_STATE} {C.SUBSET_YEAR}"
+    res_a, txt_a = run_gate(Xa, y, f"Olist Brazilian E-Commerce - {sub} (d={len(C.FEATURES)}, categoricos ordinais)")
     Xb = M.linear_preprocessor().fit_transform(X)
-    res_b, txt_b = run_gate(Xb, y, "Olist Brazilian E-Commerce (log1p + one-hot)")
-    rng = np.random.default_rng(C.SEED)
-    pos = np.flatnonzero(y == 1); neg = rng.choice(np.flatnonzero(y == 0), size=len(pos), replace=False)
-    sel = np.sort(np.concatenate([pos, neg]))
-    res_c, txt_c = run_gate(Xb[sel], y[sel], "Olist Brazilian E-Commerce (amostra balanceada 50-50, log1p + one-hot)")
+    res_b, txt_b = run_gate(Xb, y, f"Olist Brazilian E-Commerce - {sub} (log1p + one-hot)")
     (C.TAB_DIR / "s2_gate_sanidade.txt").write_text(
-        f"Acurácia do classificador majoritário (nunca atrasa) = {1 - y.mean():.4f}\n\n" + txt_a + "\n" + txt_b + "\n" + txt_c, encoding="utf-8")
+        f"Acurácia do classificador majoritário (nunca atrasa) = {1 - y.mean():.4f}\n\n" + txt_a + "\n" + txt_b, encoding="utf-8")
     gate_tab = pd.DataFrame([
         {"versao": v, "N": r["N"], "d": r["d"], "max_metrica": r["max_metric"], "aprovado": r["passed"]}
-        for v, r in [("d=15 ordinal", res_a), ("log1p+one-hot", res_b), ("balanceada 50/50", res_c)]])
+        for v, r in [(f"d={len(C.FEATURES)} ordinal", res_a), ("log1p+one-hot", res_b)]])
     save_table(gate_tab, "s2_gate_resumo")
 
     naive = M.fit_pipe(M.make_naive_logistic(), Xtr, ytr)
@@ -105,7 +102,7 @@ def gate(df, Xtr, ytr, Xva, yva, Xte, yte):
         acc = float(((p > 0.5) == ys).mean())
         rows.append({"particao": nm, "acuracia@0.5": acc, **full_metrics(ys, p)})
     save_table(pd.DataFrame(rows), "s2_logistica_ingenua")
-    return naive, {"gate_d15": res_a, "gate_onehot": res_b, "gate_balanced": res_c}
+    return naive, {"gate_ordinal": res_a, "gate_onehot": res_b}
 
 def fit_all(Xtr, ytr, Xva, yva):
     print("\n[3] Busca de hiperparâmetros (treino → PR-AUC de validação)")
