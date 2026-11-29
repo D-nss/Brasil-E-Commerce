@@ -1,0 +1,33 @@
+{
+  "n_orders_raw": 99441,
+  "n_delivered": 96478,
+  "n_2016_removed": 267,
+  "n_no_delivery_date_removed": 8,
+  "anomaly_carrier_after_delivery": 19,
+  "N": 96203,
+  "n_late": 6531,
+  "pi": 0.06788769580990198,
+  "products_missing_category": 610,
+  "products_missing_dims": 2,
+  "products_weight_zero": 4,
+  "anomaly_geo_outside_brazil": 42,
+  "seller_zip_without_geo_frac": 0.002261712439418417,
+  "customer_zip_without_geo_frac": 0.0028056837722870848,
+  "orders_missing_payment": 0,
+  "orders_missing_items": 0,
+  "posting_window_days_clip": [
+    2.007511574074074,
+    21.537035127314805
+  ],
+  "carrier_slack_days_clip": [
+    0.22768449074074068,
+    42.92514438657405
+  ],
+  "d": 23,
+  "n_train": 67342,
+  "pi_train": 0.06789225149238216,
+  "n_val": 14430,
+  "pi_val": 0.06784476784476784,
+  "n_test": 14431,
+  "pi_test": 0.0679093617905897
+}

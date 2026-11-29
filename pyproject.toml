@@ -1,0 +1,22 @@
+[project]
+name = "brasil-e-commerce-atrasos"
+version = "0.1.0"
+description = "Projeto Final de Aprendizado Supervisionado (MC846/UNICAMP): previsão de atraso de entrega nos pedidos da Olist"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=6.29.0",
+    "lightgbm>=4.3.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.4.0",
+    "scipy>=1.12.0",
+    "seaborn>=0.13.0",
+    "xgboost>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.1.0",
+]

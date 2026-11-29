@@ -1,1 +1,6 @@
 archive/
+.venv/
+__pycache__/
+*.pyc
+outputs/*.pkl
+.ipynb_checkpoints/
