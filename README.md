@@ -71,10 +71,10 @@ o tempo de execução varia entre máquinas, mas os números não.
 
 Prefixos indicam a seção do relatório: `s1_` dados, `s2_` gate/baseline, `s3_` busca, `s4_` resultados, `s5_` calibração, decisão e interpretabilidade.
 
-* `tables/s1_*`: resumo da base (`data_summary.json`), nota média por atraso, taxa de atraso por mês, por faixa de prazo, por UF do vendedor e por quartil de distância, descritivas, Spearman.
+* `tables/s1_*`: resumo da base (`data_summary.json`), nota média por atraso, taxa de atraso por mês, por faixa de prazo, por UF do vendedor e por quartil de distância, descritivas, Spearman, dias de atraso dos pedidos atrasados (`s1_dias_de_atraso.csv`), prazo prometido e dias até a entrega por UF do vendedor (`s1_prazos_por_uf_vendedor.csv`) e prazo mediano por mês (`s1_prazo_por_mes.csv`).
 * `tables/s2_gate_sanidade.txt`, `s2_gate_resumo.csv`, `s2_logistica_ingenua.csv`.
 * `tables/s3_busca_hiperparametros.csv`, `s3_melhores_hiperparametros.json`.
-* `tables/s4_metricas_teste.csv` (tabela principal com IC), `s4_metricas_validacao.csv`, `s4_bootstrap_*`, `s4_tempos.csv`, `s4_curvas_aprendizado.csv`, `s4_cart_profundidade.csv`, `s4_rf_vs_*`, `s4_lgbm_vs_*`, `s4_vies_variancia.csv`, `s4_rf_correlacao_arvores.csv`.
-* `tables/s5_custo_limiares.csv`, `s5_importancias.csv`, `s5_pdp.csv`, `s5_coeficientes_*.csv`.
+* `tables/s4_metricas_teste.csv` (tabela principal com IC), `s4_metricas_validacao.csv`, `s4_bootstrap_*` (diferenças pareadas contra LightGBM, Random Forest e logística Ridge; esta última é a coluna Δ da Tabela 5), `s4_tempos.csv`, `s4_curvas_aprendizado.csv`, `s4_cart_profundidade.csv`, `s4_rf_vs_*`, `s4_lgbm_vs_*`, `s4_vies_variancia.csv`, `s4_rf_correlacao_arvores.csv`.
+* `tables/s5_custo_limiares.csv`, `s5_calibracao_resumo.csv` (p̂ médio e nº de valores distintos), `s5_calibracao_quintis.csv`, `s5_importancias.csv`, `s5_pdp.csv`, `s5_coeficientes_*.csv`.
 * `figures/*.png`: as figuras correspondentes (ROC/PR, calibração, custo vs limiar, curvas de aprendizado, sensibilidade, viés–variância, importâncias, PDP).
 * `predicoes_teste.csv`: probabilidades de todos os modelos no teste; `run_log.txt`: log da execução.
