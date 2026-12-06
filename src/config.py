@@ -10,37 +10,37 @@ SEED = 42
 
 SUBSET_STATE = "RJ"
 SUBSET_YEAR = 2018
-TRAIN_FRAC, VAL_FRAC, TEST_FRAC = 0.70, 0.15, 0.15
+VAL_FRAC, TEST_FRAC = 0.15, 0.15
 
 C_FN = 5.0
 C_FP = 1.0
 C_VP = 1.0
 C_VN = 0.0
-TAU_STAR = (C_FP - C_VN) / ((C_FP - C_VN) + (C_FN - C_VP))  # = 0,20
+# Limiar otimo de Bayes para estes custos (0,20)
+TAU_STAR = (C_FP - C_VN) / ((C_FP - C_VN) + (C_FN - C_VP))
 TAU_NAIVE = 0.5
+
+CONSTANT = "Constante (π)"
+NAIVE = "Logística ingênua"
+RIDGE = "Logística Ridge (L2)"
+LASSO = "Logística Lasso (L1)"
 
 N_BOOT = 1000
 
 BR_LAT = (-33.75, 5.27)
 BR_LNG = (-73.99, -34.79)
 
-NUM_SKEWED = ["price_total", "freight_total", "weight_total_g", "volume_total_cm3"]  # entram como log1p nos lineares
-NUM_OTHER = ["n_items", "n_sellers", "distance_km", "promised_days"]
-# atributos adicionados: prazo de postagem do vendedor (shipping_limit_date), hora e dia do mês, coordenadas brutas
-NUM_NEW = [
+# Nao mude a ordem das colunas: a amostragem de atributos do RF e a ordem de otimizacao do liblinear dependem dela
+NUM_SKEWED = ["price_total", "freight_total", "weight_total_g", "volume_total_cm3"]
+NUM_PLAIN = [
+    "n_items", "n_sellers", "distance_km", "promised_days",
     "posting_window_days", "carrier_slack_days",
     "purchase_hour", "purchase_day",
     "customer_lat", "customer_lng", "seller_lat", "seller_lng",
 ]
 ORDINAL = ["n_installments"]
-CATEGORICAL = [
-    "payment_type",
-    "seller_state",
-    "product_category",
-    "purchase_month",
-    "purchase_weekday",
-]
-NUMERIC = NUM_SKEWED + NUM_OTHER + NUM_NEW + ORDINAL
+CATEGORICAL = ["payment_type", "seller_state", "product_category", "purchase_month", "purchase_weekday"]
+NUMERIC = NUM_SKEWED + NUM_PLAIN + ORDINAL
 FEATURES = NUMERIC + CATEGORICAL
 TARGET = "late"
 
