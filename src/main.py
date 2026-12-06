@@ -100,7 +100,7 @@ def feature_descriptives(df):
 def delivery_time_tables(df, orders):
     delivered_at = orders.set_index("order_id").loc[df.index, "order_delivered_customer_date"]
     delay_days = (delivered_at.dt.normalize() - df["order_estimated_delivery_date"]).dt.days
-    # Piso do tempo decorrido (nao dias de calendario), como nos numeros do relatorio
+    # Conta so dias completos entre compra e entrega, nao dias de calendario
     delivery_days = (delivered_at - df["order_purchase_timestamp"]).dt.days
 
     late_delay = delay_days[df[C.TARGET] == 1]
